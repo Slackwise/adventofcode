@@ -2,12 +2,12 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Run current AoC day (nbb)",
+      "label": "Run AoC day",
       "type": "shell",
-      "command": "npx",
-      "args": ["nbb", "${fileBasename}"],
+      "command": "nbb",
+      "args": ["-cp", ".vscode", "-m", "run-day", "${input:day}"],
       "options": {
-        "cwd": "${fileDirname}"
+        "cwd": "${workspaceFolder}"
       },
       "group": {
         "kind": "build",
@@ -19,6 +19,14 @@
         "clear": true
       },
       "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "day",
+      "type": "promptString",
+      "description": "Day number (leave blank to rerun the last day)",
+      "default": ""
     }
   ]
 }
